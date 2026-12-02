@@ -4,7 +4,7 @@ module.exports = {
       name: 'DieTai-landing',
       script: './node_modules/next/dist/bin/next',
       args: 'start -p 3000',
-      cwd: '/home/deploy/dietai-landing',
+      cwd: '/srv/apps/dietai-landing',
       env: {
         NODE_ENV: 'production'
       },
