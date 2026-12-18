@@ -34,7 +34,7 @@ const agentConfig = {
   // Android 客户端下载地址（可指向应用商店或 APK 直链，暂为 '#' 占位）
   androidUrl: 'https://dietai.space/downloads/dietai-agent-latest.apk',
   // Editor 下载地址
-  editorUrl: 'https://dietai.space/downloads/editor/DieTai-Editor-Desktop-0.1.0-x64-Setup.exe',
+  editorUrl: 'https://dietai.space/downloads/editor/DieTai-Editor-Desktop-latest.exe',
   // App 下载二维码图片：将二维码放入 public/agent-qr.png 后把这里改为 '/agent-qr.png'，
   // 留空字符串时页面自动显示占位二维码图案。
   qrImage: '/downloads-qr.png'
