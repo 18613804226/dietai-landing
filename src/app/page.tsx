@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Bot,
   Cpu,
+  Download,
   Globe,
   Layers,
   Mail,
@@ -32,6 +33,8 @@ const agentConfig = {
   iosUrl: 'https://agent.dietai.space',
   // Android 客户端下载地址（可指向应用商店或 APK 直链，暂为 '#' 占位）
   androidUrl: 'https://dietai.space/downloads/dietai-agent-latest.apk',
+  // Editor 下载地址
+  editorUrl: 'https://dietai.space/downloads/editor/DieTai-Editor-Desktop-0.1.0-x64-Setup.exe',
   // App 下载二维码图片：将二维码放入 public/agent-qr.png 后把这里改为 '/agent-qr.png'，
   // 留空字符串时页面自动显示占位二维码图案。
   qrImage: '/downloads-qr.png'
@@ -394,49 +397,70 @@ export default function Home() {
               <div className="max-w-xl">
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-xs text-amber-300">
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>Cross-Platform Agent</span>
+                  <span>Two AI Products</span>
                 </div>
                 <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">
-                  随时随地，多端智能相伴
+                  问答智能体与 AI 编程编辑器
                 </h2>
                 <p className="mb-6 text-sm leading-relaxed text-slate-300/80">
-                  基于 React Native 架构打造的叠态智能体客户端，现已支持
-                  iOS、Android 及 Web 多端同步。随时唤醒你的专属 AI 助手。
+                  叠态包含两个独立项目：问答项目提供 Web、iOS、Android
+                  多端体验；类 Cursor 项目提供 AI 编程编辑器。
                 </p>
-                <div className="flex flex-col gap-4">
-                  <a
-                    href={agentConfig.webUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-3 text-sm font-medium text-amber-200 transition-all hover:border-amber-400 hover:bg-amber-500/20"
-                  >
-                    <Globe className="h-4 w-4 text-amber-300" />
-                    <span>立即体验 WEB 版</span>
-                    <ArrowRight className="h-4 w-4 text-amber-300 transition-transform group-hover:translate-x-1" />
-                  </a>
-                  <div className="flex flex-col items-stretch gap-3 sm:flex-row">
+                <div className="flex flex-col gap-5">
+                  <div>
+                    <h3 className="mb-2 text-xs font-semibold tracking-wide text-amber-300">
+                      问答项目
+                    </h3>
+                    <div className="flex flex-col gap-3">
+                      <a
+                        href={agentConfig.webUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-3 text-sm font-medium text-amber-200 transition-all hover:border-amber-400 hover:bg-amber-500/20"
+                      >
+                        <Globe className="h-4 w-4 text-amber-300" />
+                        <span>立即体验 WEB 版</span>
+                        <ArrowRight className="h-4 w-4 text-amber-300 transition-transform group-hover:translate-x-1" />
+                      </a>
+                      <div className="flex flex-col items-stretch gap-3 sm:flex-row">
+                        <a
+                          href={agentConfig.iosUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-5 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-700"
+                        >
+                          <span className="flex items-center justify-center gap-2">
+                            <Smartphone className="h-3.5 w-3.5" />
+                            iOS
+                          </span>
+                          <em className="text-[10.5px] font-normal text-slate-400">
+                            (暂未发包，请使用 H5 体验)
+                          </em>
+                        </a>
+                        <a
+                          href={agentConfig.androidUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-5 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-700"
+                        >
+                          <Smartphone className="h-3.5 w-3.5" />
+                          Android 客户端
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="mb-2 text-xs font-semibold tracking-wide text-amber-300">
+                      类 Cursor 项目
+                    </h3>
                     <a
-                      href={agentConfig.iosUrl}
+                      href={agentConfig.editorUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-5 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-700"
+                      className="flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-5 py-3 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-700"
                     >
-                      <span className="flex items-center justify-center gap-2">
-                        <Smartphone className="h-3.5 w-3.5" />
-                        iOS
-                      </span>
-                      <em className="text-[10.5px] font-normal text-slate-400">
-                        (暂未发包，请使用 H5 体验)
-                      </em>
-                    </a>
-                    <a
-                      href={agentConfig.androidUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-5 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-700"
-                    >
-                      <Smartphone className="h-3.5 w-3.5" />
-                      Android 客户端
+                      <Download className="h-3.5 w-3.5" />
+                      下载 Editor 桌面版（Windows）
                     </a>
                   </div>
                 </div>
@@ -452,19 +476,19 @@ export default function Home() {
                       <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
                     </div>
                     <span className="rounded-full border border-slate-700 bg-slate-900/80 px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-slate-300">
-                      Dietai Agent
+                      问答项目
                     </span>
                   </div>
 
                   <div className="flex flex-col items-center gap-3 rounded-2xl border border-amber-500/20 bg-gradient-to-br from-amber-500/10 to-yellow-500/5 p-6">
                     <div className="flex items-center gap-1.5 self-start text-[10px] uppercase tracking-[0.2em] text-amber-400/80">
                       <QrCode className="h-3.5 w-3.5" />
-                      <span>App Download</span>
+                      <span>问答项目 App 下载</span>
                     </div>
                     {showQrImage ? (
                       <img
                         src={agentConfig.qrImage}
-                        alt="叠态智能体 App 下载二维码"
+                        alt="叠态问答项目 App 下载二维码"
                         className="h-34 w-34 rounded-lg bg-white p-0.5"
                         onError={() => setQrFailed(false)}
                       />
@@ -472,7 +496,7 @@ export default function Home() {
                       <AgentQrPlaceholder />
                     )}
                     <span className="text-[10px] text-slate-500">
-                      Dietai Agent v1.0
+                      叠态问答项目 v1.0
                     </span>
                   </div>
                 </div>
